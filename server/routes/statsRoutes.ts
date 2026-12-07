@@ -1,6 +1,6 @@
 import { Router } from "express"
-import { getDb } from "../db.ts"
-import { requireAuth } from "../auth.ts"
+import { getDb } from "../db.js"
+import { requireAuth } from "../auth.js"
 
 const router = Router()
 

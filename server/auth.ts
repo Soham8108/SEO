@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express"
 import jwt from "jsonwebtoken"
 import bcrypt from "bcryptjs"
-import { getDb } from "./db.ts"
+import { getDb } from "./db.js"
 
 const JWT_SECRET = process.env.JWT_SECRET || "tdl-techsphere-super-secure-jwt-secret-key-2026"
 const TOKEN_EXPIRY = "24h"

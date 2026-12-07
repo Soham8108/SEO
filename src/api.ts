@@ -76,6 +76,20 @@ function getAuthHeader(): Record<string, string> {
   return token ? { Authorization: `Bearer ${token}` } : {}
 }
 
+async function parseJsonResponse(res: Response, fallbackError: string): Promise<any> {
+  const text = await res.text()
+  let data: any = null
+  try {
+    data = text ? JSON.parse(text) : {}
+  } catch {
+    throw new Error(text || `${fallbackError} (HTTP ${res.status})`)
+  }
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.error || fallbackError)
+  }
+  return data
+}
+
 // 1. Audit API
 export async function runWebsiteAudit(url: string): Promise<AuditRecord> {
   const res = await fetch(`${API_BASE}/api/audit`, {
@@ -83,20 +97,14 @@ export async function runWebsiteAudit(url: string): Promise<AuditRecord> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ url }),
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to analyze website.")
-  }
+  const data = await parseJsonResponse(res, "Failed to analyze website.")
   return data.data
 }
 
 export async function getAuditsList(page = 1, limit = 10, search = ""): Promise<{ data: AuditRecord[]; total: number }> {
   const query = new URLSearchParams({ page: String(page), limit: String(limit), search })
   const res = await fetch(`${API_BASE}/api/audits?${query}`)
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to fetch audits.")
-  }
+  const data = await parseJsonResponse(res, "Failed to fetch audits.")
   return { data: data.data, total: data.pagination.total }
 }
 
@@ -113,10 +121,7 @@ export async function submitLead(payload: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to submit enquiry.")
-  }
+  const data = await parseJsonResponse(res, "Failed to submit enquiry.")
   return { ref_code: data.ref_code, lead: data.lead }
 }
 
@@ -130,10 +135,7 @@ export async function getLeadsList(
   const res = await fetch(`${API_BASE}/api/leads?${query}`, {
     headers: { ...getAuthHeader() },
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to fetch leads.")
-  }
+  const data = await parseJsonResponse(res, "Failed to fetch leads.")
   return { data: data.data, total: data.pagination.total }
 }
 
@@ -150,10 +152,7 @@ export async function updateLeadStatus(
     },
     body: JSON.stringify({ status, internal_notes }),
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to update lead.")
-  }
+  const data = await parseJsonResponse(res, "Failed to update lead.")
   return data.data
 }
 
@@ -162,19 +161,13 @@ export async function deleteLeadRecord(id: number): Promise<void> {
     method: "DELETE",
     headers: { ...getAuthHeader() },
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to delete lead.")
-  }
+  await parseJsonResponse(res, "Failed to delete lead.")
 }
 
 // 3. Packages API
 export async function getPackages(): Promise<PackageRecord[]> {
   const res = await fetch(`${API_BASE}/api/packages`)
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to fetch packages.")
-  }
+  const data = await parseJsonResponse(res, "Failed to fetch packages.")
   return data.data
 }
 
@@ -185,10 +178,7 @@ export async function subscribeNewsletter(email: string, source = "footer"): Pro
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, source }),
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to subscribe.")
-  }
+  const data = await parseJsonResponse(res, "Failed to subscribe.")
   return { message: data.message, alreadySubscribed: data.alreadySubscribed }
 }
 
@@ -196,10 +186,7 @@ export async function getSubscribersList(): Promise<Array<{ id: number; email: s
   const res = await fetch(`${API_BASE}/api/newsletter`, {
     headers: { ...getAuthHeader() },
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to fetch subscribers.")
-  }
+  const data = await parseJsonResponse(res, "Failed to fetch subscribers.")
   return data.data
 }
 
@@ -213,10 +200,7 @@ export async function loginAdmin(
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ email, password }),
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Login failed.")
-  }
+  const data = await parseJsonResponse(res, "Login failed.")
   localStorage.setItem("tdl_admin_token", data.token)
   return data
 }
@@ -244,9 +228,6 @@ export async function getDashboardStats(): Promise<DashboardStats> {
   const res = await fetch(`${API_BASE}/api/stats/dashboard`, {
     headers: { ...getAuthHeader() },
   })
-  const data = await res.json()
-  if (!res.ok || !data.success) {
-    throw new Error(data.error || "Failed to load dashboard stats.")
-  }
+  const data = await parseJsonResponse(res, "Failed to load dashboard stats.")
   return data.data
 }

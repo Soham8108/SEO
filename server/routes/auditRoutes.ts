@@ -1,6 +1,6 @@
 import { Router } from "express"
-import { getDb } from "../db.ts"
-import { analyzeWebsite } from "../analyzer.ts"
+import { getDb } from "../db.js"
+import { analyzeWebsite } from "../analyzer.js"
 
 const router = Router()
 
@@ -103,7 +103,7 @@ router.get("/", (req, res) => {
            meta_title, created_at
     FROM audits
   `
-  const params: unknown[] = []
+  const params: Array<string | number> = []
 
   if (search) {
     countSql += " WHERE url LIKE ? OR hostname LIKE ?"

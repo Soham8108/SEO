@@ -47,7 +47,7 @@ function expressApiPlugin(): Plugin {
   return {
     name: 'express-api-plugin',
     async configureServer(server) {
-      const { app } = await import('./server/app.ts')
+      const { app } = await server.ssrLoadModule('/server/app.ts')
       server.middlewares.use(app)
     },
   }

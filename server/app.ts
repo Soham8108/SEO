@@ -1,11 +1,11 @@
 import express, { type Request, type Response, type NextFunction } from "express"
-import authRoutes from "./routes/authRoutes.ts"
-import auditRoutes from "./routes/auditRoutes.ts"
-import leadsRoutes from "./routes/leadsRoutes.ts"
-import packagesRoutes from "./routes/packagesRoutes.ts"
-import newsletterRoutes from "./routes/newsletterRoutes.ts"
-import statsRoutes from "./routes/statsRoutes.ts"
-import healthRoutes from "./routes/healthRoutes.ts"
+import authRoutes from "./routes/authRoutes.js"
+import auditRoutes from "./routes/auditRoutes.js"
+import leadsRoutes from "./routes/leadsRoutes.js"
+import packagesRoutes from "./routes/packagesRoutes.js"
+import newsletterRoutes from "./routes/newsletterRoutes.js"
+import statsRoutes from "./routes/statsRoutes.js"
+import healthRoutes from "./routes/healthRoutes.js"
 
 export function createExpressApp() {
   const app = express()

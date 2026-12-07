@@ -1,5 +1,5 @@
 import { Router } from "express"
-import { getDb } from "../db.ts"
+import { getDb } from "../db.js"
 
 const router = Router()
 

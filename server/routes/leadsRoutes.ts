@@ -1,6 +1,6 @@
 import { Router } from "express"
-import { getDb } from "../db.ts"
-import { requireAuth } from "../auth.ts"
+import { getDb } from "../db.js"
+import { requireAuth } from "../auth.js"
 
 const router = Router()
 
@@ -96,7 +96,7 @@ router.get("/", requireAuth, (req, res) => {
 
   const db = getDb()
   const conditions: string[] = []
-  const params: unknown[] = []
+  const params: Array<string | number> = []
 
   if (status && status !== "all") {
     conditions.push("status = ?")
@@ -134,7 +134,7 @@ router.get("/", requireAuth, (req, res) => {
 
 // GET /api/leads/:id - Admin retrieves a single lead
 router.get("/:id", requireAuth, (req, res) => {
-  const leadId = parseInt(req.params.id, 10)
+  const leadId = parseInt(String(req.params.id), 10)
   if (isNaN(leadId)) {
     res.status(400).json({ success: false, error: "Invalid lead ID" })
     return
@@ -152,7 +152,7 @@ router.get("/:id", requireAuth, (req, res) => {
 
 // PATCH /api/leads/:id - Admin updates status and notes
 router.patch("/:id", requireAuth, (req, res) => {
-  const leadId = parseInt(req.params.id, 10)
+  const leadId = parseInt(String(req.params.id), 10)
   if (isNaN(leadId)) {
     res.status(400).json({ success: false, error: "Invalid lead ID" })
     return
@@ -168,7 +168,7 @@ router.patch("/:id", requireAuth, (req, res) => {
   }
 
   const updates: string[] = ["updated_at = CURRENT_TIMESTAMP"]
-  const params: unknown[] = []
+  const params: Array<string | number> = []
 
   if (status && typeof status === "string") {
     const validStatuses = ["new", "in_review", "contacted", "proposal_sent", "closed"]
@@ -194,7 +194,7 @@ router.patch("/:id", requireAuth, (req, res) => {
 
 // DELETE /api/leads/:id - Admin deletes a lead
 router.delete("/:id", requireAuth, (req, res) => {
-  const leadId = parseInt(req.params.id, 10)
+  const leadId = parseInt(String(req.params.id), 10)
   if (isNaN(leadId)) {
     res.status(400).json({ success: false, error: "Invalid lead ID" })
     return

@@ -1,5 +1,5 @@
-import { app } from "./app.ts"
-import { getDb } from "./db.ts"
+import { app } from "./app.js"
+import { getDb } from "./db.js"
 
 const PORT = parseInt(process.env.BACKEND_PORT || "5000", 10)
 const HOST = process.env.HOST || "0.0.0.0"
