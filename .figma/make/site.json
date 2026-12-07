@@ -1,0 +1,10 @@
+{
+  "description": "Effortlessly read and edit Markdown files with an intuitive interface, designed for writers and developers seeking streamlined content management.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
