@@ -62,6 +62,8 @@ Full-stack SEO agency website, live technical SEO audit tool, lead capture pipel
 ## Project Structure
 
 ```text
+├── api/
+│   └── index.ts             # Vercel serverless function entry point
 ├── server/
 │   ├── analyzer.ts          # Cheerio-based website SEO analyzer
 │   ├── app.ts               # Express app & API route mounting
@@ -78,8 +80,20 @@ Full-stack SEO agency website, live technical SEO audit tool, lead capture pipel
 ├── test/
 │   └── backend.test.ts      # Backend test suite
 ├── BACKEND_DOCUMENTATION.md # Detailed database schema & API reference
+├── vercel.json              # Vercel build & API/SPA rewrite configuration
 └── vite.config.ts           # Vite & Express middleware configuration
 ```
+
+## Deploying to Vercel
+
+This repository is pre-configured for Vercel via `vercel.json` and `api/index.ts`:
+
+1. Import the GitHub repository on [Vercel](https://vercel.com/new).
+2. Keep the detected Vite build settings (`npm run build` → `dist/`, Node.js `22.x`).
+3. Add environment variables in Vercel Project Settings (`JWT_SECRET`, `ADMIN_DEFAULT_PASSWORD`).
+4. Deploy.
+
+> **Note:** On Vercel (`VERCEL=1`), SQLite defaults to `/tmp/seo.db`, which is ephemeral across serverless cold starts. For persistent production storage, migrate to a hosted database or run the standalone backend (`npm run server`) with a persistent disk.
 
 ## API & Database Reference
 

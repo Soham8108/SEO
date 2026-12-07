@@ -3,12 +3,14 @@ import path from "node:path"
 import fs from "node:fs"
 import bcrypt from "bcryptjs"
 
-const DB_DIR = path.resolve(process.cwd(), "data")
+const DEFAULT_DB_DIR = process.env.VERCEL
+  ? "/tmp"
+  : path.resolve(process.cwd(), "data")
+const DB_PATH = process.env.DATABASE_PATH || path.join(DEFAULT_DB_DIR, "seo.db")
+const DB_DIR = path.dirname(DB_PATH)
 if (!fs.existsSync(DB_DIR)) {
   fs.mkdirSync(DB_DIR, { recursive: true })
 }
-
-const DB_PATH = process.env.DATABASE_PATH || path.join(DB_DIR, "seo.db")
 
 let dbInstance: DatabaseSync | null = null
 
